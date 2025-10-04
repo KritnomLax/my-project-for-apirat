@@ -1,0 +1,43 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="py-4">
+  <div class="flex justify-between items-center mb-3">
+    <h2 class="text-2xl font-bold text-blue-700">Rooms</h2>
+    <a class="px-4 py-2 rounded bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow hover:from-blue-600 hover:to-purple-600" href="{% url 'room_create' %}">New Room</a>
+  </div>
+  <div class="overflow-x-auto rounded-lg shadow-lg">
+    <table class="min-w-full bg-white">
+      <thead class="bg-gradient-to-r from-blue-500 to-purple-500 text-white">
+        <tr>
+          <th class="py-2 px-4 text-left">Name</th>
+          <th class="py-2 px-4 text-left">Capacity</th>
+          <th class="py-2 px-4 text-left">Location</th>
+          <th class="py-2 px-4 text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in rooms %}
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-2 px-4 flex items-center gap-3">
+            {% if r.image %}
+              <img src="{{ r.image.url }}" alt="{{ r.name }}" class="w-12 h-12 object-cover rounded">
+            {% else %}
+              <div class="w-12 h-12 bg-gray-100 rounded flex items-center justify-center text-xs text-gray-400">No Img</div>
+            {% endif %}
+            <a href="{% url 'room_detail' r.pk %}" class="text-blue-700 hover:underline">{{ r.name }}</a>
+          </td>
+          <td class="py-2 px-4">{{ r.capacity }}</td>
+          <td class="py-2 px-4">{{ r.location }}</td>
+          <td class="py-2 px-4 text-end flex gap-2 justify-end">
+            <a class="px-3 py-1 rounded bg-yellow-100 text-yellow-800 hover:bg-yellow-200" href="{% url 'room_update' r.pk %}">Edit</a>
+            <a class="px-3 py-1 rounded bg-red-100 text-red-800 hover:bg-red-200" href="{% url 'room_delete' r.pk %}">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-gray-400 py-2 px-4">No rooms yet</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

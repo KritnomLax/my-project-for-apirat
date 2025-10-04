@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="py-4 flex flex-col items-center">
+  <h2 class="mb-3 text-2xl font-bold text-green-700">Booking Statistics</h2>
+  <div class="w-full max-w-2xl bg-white rounded-lg shadow-lg p-6">
+    <canvas id="bookingChart" class="w-full h-64"></canvas>
+  </div>
+  <div class="w-full max-w-2xl bg-white rounded-lg shadow-lg p-6 mt-6">
+    <canvas id="roomChart" class="w-full h-64"></canvas>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch('/api/booking-stats/')
+  .then(res => res.json())
+  .then(data => {
+    const ctx = document.getElementById('bookingChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: data.labels,
+        datasets: [{
+          label: 'Bookings',
+          data: data.counts,
+          backgroundColor: 'rgba(59,130,246,0.7)',
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+      }
+    });
+  });
+
+fetch('/api/bookings-per-room/')
+  .then(res => res.json())
+  .then(data => {
+    const ctx2 = document.getElementById('roomChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'pie',
+      data: {
+        labels: data.labels,
+        datasets: [{
+          data: data.counts,
+          backgroundColor: ['#60A5FA','#34D399','#F472B6','#FBBF24','#A78BFA'],
+        }]
+      },
+      options: { responsive: true }
+    });
+  });
+</script>
+{% endblock %}

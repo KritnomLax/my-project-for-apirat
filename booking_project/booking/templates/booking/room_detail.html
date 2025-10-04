@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="py-4">
+  <div class="max-w-4xl mx-auto bg-white rounded shadow p-6">
+    <div class="flex items-start justify-between mb-4">
+      <h2 class="text-2xl font-bold text-blue-700">{{ object.name }}</h2>
+      <div class="flex gap-2">
+        <a class="px-3 py-1 rounded bg-yellow-100 text-yellow-800 hover:bg-yellow-200" href="{% url 'room_update' object.pk %}">Edit</a>
+        <a class="px-3 py-1 rounded bg-red-100 text-red-800 hover:bg-red-200" href="{% url 'room_delete' object.pk %}">Delete</a>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row gap-6">
+      <div class="md:w-1/3">
+        {% if object.image %}
+          <img src="{{ object.image.url }}" alt="{{ object.name }}" class="w-full h-48 object-cover rounded">
+        {% else %}
+          <div class="w-full h-48 bg-gray-100 rounded flex items-center justify-center text-gray-400">No Image</div>
+        {% endif %}
+      </div>
+      <div class="flex-1">
+        <dl class="grid grid-cols-3 gap-y-3">
+          <dt class="col-span-1 font-medium text-gray-500">Capacity</dt>
+          <dd class="col-span-2">{{ object.capacity }}</dd>
+          <dt class="col-span-1 font-medium text-gray-500">Location</dt>
+          <dd class="col-span-2">{{ object.location|default:'-' }}</dd>
+          <dt class="col-span-1 font-medium text-gray-500">Details</dt>
+          <dd class="col-span-2">{{ object.details|linebreaksbr|default:'-' }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

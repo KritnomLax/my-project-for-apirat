@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ระบบจองห้อง - รักเธอคนนี้ 24Hour">
+  <title>{% block title %}รักเธอคนนี้ 24Hour{% endblock %}</title>
+  <link rel="icon" href="{% static 'favicon.ico' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Noto Sans Thai", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif"],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8',
+              500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81',
+            },
+          }
+        }
+      }
+    }
+  </script>
+  {% block extra_head %}{% endblock %}
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white text-black px-3 py-2 rounded shadow">ข้ามไปยังเนื้อหา</a>
+
+  <header class="bg-gradient-to-r from-brand-600 to-indigo-600 text-white shadow">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="flex items-center justify-between py-4" aria-label="หลัก">
+        <div class="flex items-center gap-3">
+          <a href="{% url 'home' %}" class="inline-flex items-center gap-2">
+            <span class="font-semibold text-xl tracking-tight">รักเธอคนนี้ 24Hour</span>
+          </a>
+        </div>
+        <button id="nav-toggle" class="lg:hidden inline-flex items-center justify-center p-2 rounded hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white" aria-controls="primary-nav" aria-expanded="false">
+          <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div id="primary-nav" class="hidden lg:flex lg:items-center lg:gap-6">
+          <a href="{% url 'room_list' %}" class="block py-2 hover:text-blue-100">Rooms</a>
+          <a href="{% url 'booking_list' %}" class="block py-2 hover:text-blue-100">Bookings</a>
+          <a href="{% url 'booking_stats' %}" class="block py-2 hover:text-blue-100">Stats</a>
+          {% if user.is_authenticated %}
+            <span class="hidden lg:inline-block opacity-80">|</span>
+            <span class="block lg:inline-block py-2 opacity-90">สวัสดี, {{ user.username }}</span>
+            <a href="{% url 'account_logout' %}" class="block py-2 hover:text-blue-100">ออกจากระบบ</a>
+          {% else %}
+            <a href="{% url 'account_login' %}" class="block py-2 hover:text-blue-100">เข้าสู่ระบบ</a>
+            <a href="{% url 'account_signup' %}" class="block py-2 hover:text-blue-100">สมัครสมาชิก</a>
+          {% endif %}
+        </div>
+      </nav>
+      <div id="mobile-nav" class="lg:hidden hidden pb-4 border-t border-white/10" aria-label="เมนูมือถือ">
+        <div class="flex flex-col gap-2 pt-3">
+          <a href="{% url 'room_list' %}" class="py-2">Rooms</a>
+          <a href="{% url 'booking_list' %}" class="py-2">Bookings</a>
+          <a href="{% url 'booking_stats' %}" class="py-2">Stats</a>
+          {% if user.is_authenticated %}
+            <span class="py-2 opacity-90">สวัสดี, {{ user.username }}</span>
+            <a href="{% url 'account_logout' %}" class="py-2">ออกจากระบบ</a>
+          {% else %}
+            <a href="{% url 'account_login' %}" class="py-2">เข้าสู่ระบบ</a>
+            <a href="{% url 'account_signup' %}" class="py-2">สมัครสมาชิก</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="max-w-7xl mx-auto px-4 py-6">
+    {% if messages %}
+      <div class="space-y-3 mb-4">
+        {% for message in messages %}
+          {% with tags=message.tags %}
+            <div class="rounded border p-3 text-sm
+              {% if 'success' in tags %} bg-green-50 border-green-200 text-green-800
+              {% elif 'warning' in tags %} bg-yellow-50 border-yellow-200 text-yellow-900
+              {% elif 'error' in tags %} bg-red-50 border-red-200 text-red-800
+              {% else %} bg-blue-50 border-blue-200 text-blue-800 {% endif %}">
+              {{ message }}
+            </div>
+          {% endwith %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-8 border-t">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-sm text-gray-600 flex flex-col md:flex-row items-center justify-between gap-2">
+      <p>&copy; {{ now|date:"Y" }} รักเธอคนนี้ 24Hour — ระบบจองห้อง</p>
+      <div class="flex items-center gap-4">
+        <a class="hover:text-gray-900" href="{% url 'home' %}">หน้าแรก</a>
+        <a class="hover:text-gray-900" href="{% url 'room_list' %}">Rooms</a>
+        <a class="hover:text-gray-900" href="{% url 'booking_list' %}">Bookings</a>
+      </div>
+    </div>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+  <script>
+    (function() {
+      const toggle = document.getElementById('nav-toggle');
+      const nav = document.getElementById('primary-nav');
+      const mobile = document.getElementById('mobile-nav');
+      if (!toggle) return;
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', !expanded);
+        mobile.classList.toggle('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

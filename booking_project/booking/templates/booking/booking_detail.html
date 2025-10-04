@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="py-4 max-w-3xl mx-auto bg-white rounded shadow p-6">
+  <h2 class="text-2xl font-bold text-purple-700">{{ object.purpose }}</h2>
+  <p class="mt-2 text-gray-700">Room: <a class="text-blue-700" href="{% url 'room_detail' object.room.pk %}">{{ object.room.name }}</a></p>
+  <p class="mt-2">By: {{ object.user.username }}</p>
+  <p class="mt-2">Start: {{ object.start_time }}</p>
+  <p class="mt-2">End: {{ object.end_time }}</p>
+  <div class="mt-4">
+    {% if object.image %}
+      <img src="{{ object.image.url }}" alt="booking image" class="w-full h-64 object-cover rounded">
+    {% endif %}
+  </div>
+  <div class="mt-4 flex gap-2">
+    <a class="px-3 py-1 rounded bg-yellow-100 text-yellow-800" href="{% url 'booking_update' object.pk %}">Edit</a>
+    <a class="px-3 py-1 rounded bg-red-100 text-red-800" href="{% url 'booking_delete' object.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

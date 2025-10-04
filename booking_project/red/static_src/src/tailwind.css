@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles can be added here */
+
+@layer base {
+	.font-thai { font-family: 'Noto Sans Thai', sans-serif; }
+	html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+	body { line-height: 1.6; }
+}

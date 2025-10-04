@@ -1,0 +1,40 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="py-4">
+  <div class="flex justify-between items-center mb-3">
+    <h2 class="text-2xl font-bold text-purple-700">Bookings</h2>
+    <a class="px-4 py-2 rounded bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow hover:from-purple-600 hover:to-blue-600" href="{% url 'booking_create' %}">New Booking</a>
+  </div>
+  <div class="overflow-x-auto rounded-lg shadow-lg">
+    <table class="min-w-full bg-white">
+      <thead class="bg-gradient-to-r from-purple-500 to-blue-500 text-white">
+        <tr>
+          <th class="py-2 px-4 text-left">Purpose</th>
+          <th class="py-2 px-4 text-left">Room</th>
+          <th class="py-2 px-4 text-left">User</th>
+          <th class="py-2 px-4 text-left">Start</th>
+          <th class="py-2 px-4 text-left">End</th>
+          <th class="py-2 px-4 text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for b in bookings %}
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-2 px-4"><a href="{% url 'booking_detail' b.pk %}" class="text-purple-700 hover:underline">{{ b.purpose }}</a></td>
+          <td class="py-2 px-4">{{ b.room.name }}</td>
+          <td class="py-2 px-4">{{ b.user.username }}</td>
+          <td class="py-2 px-4">{{ b.start_time }}</td>
+          <td class="py-2 px-4">{{ b.end_time }}</td>
+          <td class="py-2 px-4 text-end flex gap-2 justify-end">
+            <a class="px-3 py-1 rounded bg-yellow-100 text-yellow-800 hover:bg-yellow-200" href="{% url 'booking_update' b.pk %}">Edit</a>
+            <a class="px-3 py-1 rounded bg-red-100 text-red-800 hover:bg-red-200" href="{% url 'booking_delete' b.pk %}">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-gray-400 py-2 px-4">No bookings yet</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
